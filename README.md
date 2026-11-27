@@ -13,16 +13,18 @@ The readable page lives in `src/calendar.html`. That folder is in `.gitignore`, 
 
    ```bash
    npx staticrypt src/calendar.html -d . --short --remember 30 \
+     --template templates/login.html \
      --template-title "Glasgow Stake Calendar 2027" \
      --template-instructions "Enter the password to view the Glasgow Stake calendar." \
      --template-button "Open calendar" \
-     --template-color-primary "#141a2e" --template-color-secondary "#f4f6fb" \
      --template-error "That password isn't right. Please try again." \
      --template-remember "Remember me on this device for 30 days"
    mv calendar.html index.html
    ```
 
 3. Commit and push `index.html`.
+
+The password page is styled by `templates/login.html`, which uses the same colours, font and light/dark setting as the calendar.
 
 Keep `.staticrypt.json` committed: it holds the salt, so "Remember me" keeps working after updates.
 To change the password, run step 2 with the new password and share it with the leaders.
